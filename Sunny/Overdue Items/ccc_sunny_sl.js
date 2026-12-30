@@ -14,7 +14,7 @@ define(['N/query'], (query) => {
         FROM transaction t
         INNER JOIN customer c ON c.id = t.entity
         WHERE t.type = 'SalesOrd'
-          AND t.status = 'SalesOrd:A'
+          AND BUILTIN.DF(t.status) LIKE '%Pending Approval%'
           AND c.overduebalancesearch > 0
         ORDER BY c.overduebalancesearch DESC, t.id`;
 
